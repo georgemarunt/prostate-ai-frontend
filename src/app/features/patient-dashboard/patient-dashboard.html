@@ -1,1 +1,88 @@
-<p>patient-dashboard works!</p>
+<app-section-header
+  titlu="Panou pacient"
+  subtitlu="Incarca analize, apoi genereaza un scor de risc (mock)."
+></app-section-header>
+
+<div class="grid">
+  <div class="left">
+    <mat-card class="glass pad">
+      <div class="row">
+        <app-kpi-card titlu="Scor curent" [valoare]="ultim() ? (procent() + '%') : '—'" sub="0% ... 100%"></app-kpi-card>
+        <app-kpi-card titlu="Nivel risc" [valoare]="ultim()?.nivel ?? '—'" sub="Scazut / Mediu / Ridicat"></app-kpi-card>
+        <app-kpi-card titlu="Model activ" [valoare]="ultim()?.modelVersiune ?? '—'"></app-kpi-card>
+      </div>
+
+      <div *ngIf="ultim() as u" class="mt">
+        <div class="muted">Explicatie</div>
+        <div class="exp">{{ u.explicatie }}</div>
+        <mat-progress-bar [value]="procent()"></mat-progress-bar>
+      </div>
+    </mat-card>
+
+    <mat-card class="glass pad mt">
+      <div class="muted mb">Introdu valori (mock)</div>
+
+      <form [formGroup]="form" class="form">
+        <mat-form-field appearance="outline">
+          <mat-label>PSA total</mat-label>
+          <input matInput type="number" formControlName="psaTotal" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>PSA liber (optional)</mat-label>
+          <input matInput type="number" formControlName="psaLiber" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Volum prostata (optional)</mat-label>
+          <input matInput type="number" formControlName="volumProstata" />
+        </mat-form-field>
+
+        <div class="upload">
+          <label class="muted">Incarca fisiere (optional)</label>
+          <input type="file" multiple (change)="onFisiere($event)" />
+          <div class="muted small" *ngIf="fisiere.length">Fisiere: {{ fisiere.join(', ') }}</div>
+        </div>
+
+        <button mat-flat-button color="primary" (click)="genereaza()" [disabled]="loading || form.invalid">
+          {{ loading ? 'Se calculeaza...' : 'Genereaza scor' }}
+        </button>
+      </form>
+    </mat-card>
+  </div>
+
+  <div class="right">
+    <mat-card class="glass pad">
+      <div class="muted mb">Istoric rezultate</div>
+
+      <table mat-table [dataSource]="rezultate" class="tbl" *ngIf="rezultate.length; else gol">
+        <ng-container matColumnDef="data">
+          <th mat-header-cell *matHeaderCellDef>Data</th>
+          <td mat-cell *matCellDef="let r">{{ r.dataISO | date:'dd/MM/yyyy HH:mm' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="scor">
+          <th mat-header-cell *matHeaderCellDef>Scor</th>
+          <td mat-cell *matCellDef="let r">{{ (r.scor * 100) | number:'1.0-0' }}%</td>
+        </ng-container>
+
+        <ng-container matColumnDef="nivel">
+          <th mat-header-cell *matHeaderCellDef>Nivel</th>
+          <td mat-cell *matCellDef="let r">{{ r.nivel }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="model">
+          <th mat-header-cell *matHeaderCellDef>Model</th>
+          <td mat-cell *matCellDef="let r">{{ r.modelVersiune }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="coloane"></tr>
+        <tr mat-row *matRowDef="let row; columns: coloane"></tr>
+      </table>
+
+      <ng-template #gol>
+        <div class="muted">Nu exista rezultate inca.</div>
+      </ng-template>
+    </mat-card>
+  </div>
+</div>

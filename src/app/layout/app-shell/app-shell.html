@@ -1,1 +1,41 @@
-<p>app-shell works!</p>
+<div class="shell">
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="dot"></div>
+      <div class="title">
+        <div class="name">Prostate AI</div>
+        <div class="sub muted">Mock Frontend</div>
+      </div>
+    </div>
+
+    <nav class="nav" *ngIf="meniu().length">
+      <a
+        class="nav-item"
+        *ngFor="let item of meniu()"
+        [routerLink]="item.link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+        <span class="nav-label">{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <div class="user" *ngIf="(user$ | async) as u">
+      <span class="muted">{{ u.email }} • {{ u.rol }}</span>
+    </div>
+
+    <button mat-stroked-button class="logout" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </header>
+
+  <main class="content">
+    <div class="app-container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

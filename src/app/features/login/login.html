@@ -1,1 +1,33 @@
-<p>login works!</p>
+<div class="wrap">
+  <mat-card class="card glass">
+    <div class="h">
+      <div class="logo"></div>
+      <div>
+        <div class="t">Autentificare</div>
+        <div class="s muted">Alege rolul si intra in aplicatie.</div>
+      </div>
+    </div>
+
+    <form [formGroup]="form" class="form">
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Rol</mat-label>
+        <mat-select formControlName="rol">
+          <mat-option value="PACIENT">Pacient</mat-option>
+          <mat-option value="MEDIC">Medic</mat-option>
+          <mat-option value="ADMIN">Admin</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-flat-button color="primary" (click)="intra()" [disabled]="loading || form.invalid">
+        {{ loading ? 'Se incarca...' : 'Intra' }}
+      </button>
+
+      <div class="muted hint">Exemple: andrei&#64;demo.ro (pacient), orice email (medic/admin).</div>
+    </form>
+  </mat-card>
+</div>

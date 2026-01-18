@@ -1,1 +1,54 @@
-<p>patient-detail works!</p>
+<app-section-header
+  titlu="Detalii pacient"
+  subtitlu="Istoric analize si scoruri (mock)."
+></app-section-header>
+
+<mat-card class="glass pad" *ngIf="pacient as p; else gol">
+  <div class="top">
+    <div>
+      <div class="name">{{ p.nume }}</div>
+      <div class="muted">{{ p.email }}</div>
+    </div>
+    <div class="chips">
+      <div class="chip">Varsta: {{ p.varsta }}</div>
+      <div class="chip">Istoric familial: {{ p.istoricFamilial ? 'Da' : 'Nu' }}</div>
+    </div>
+  </div>
+
+  <div class="mt muted">Rezultate</div>
+
+  <table mat-table [dataSource]="rezultate" class="tbl" *ngIf="rezultate.length; else none">
+    <ng-container matColumnDef="data">
+      <th mat-header-cell *matHeaderCellDef>Data</th>
+      <td mat-cell *matCellDef="let r">{{ r.dataISO | date:'dd/MM/yyyy HH:mm' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="scor">
+      <th mat-header-cell *matHeaderCellDef>Scor</th>
+      <td mat-cell *matCellDef="let r">{{ (r.scor * 100) | number:'1.0-0' }}%</td>
+    </ng-container>
+
+    <ng-container matColumnDef="nivel">
+      <th mat-header-cell *matHeaderCellDef>Nivel</th>
+      <td mat-cell *matCellDef="let r">{{ r.nivel }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="model">
+      <th mat-header-cell *matHeaderCellDef>Model</th>
+      <td mat-cell *matCellDef="let r">{{ r.modelVersiune }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="coloane"></tr>
+    <tr mat-row *matRowDef="let row; columns: coloane"></tr>
+  </table>
+
+  <ng-template #none>
+    <div class="muted">Nu exista rezultate pentru acest pacient.</div>
+  </ng-template>
+</mat-card>
+
+<ng-template #gol>
+  <mat-card class="glass pad">
+    <div class="muted">Pacient inexistent.</div>
+  </mat-card>
+</ng-template>

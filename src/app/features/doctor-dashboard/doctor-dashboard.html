@@ -1,1 +1,40 @@
-<p>doctor-dashboard works!</p>
+<app-section-header
+  titlu="Panou medic"
+  subtitlu="Lista pacientilor si acces la rezultate (mock)."
+></app-section-header>
+
+<mat-card class="glass pad">
+  <table mat-table [dataSource]="pacienti" class="tbl" *ngIf="pacienti.length; else gol">
+    <ng-container matColumnDef="nume">
+      <th mat-header-cell *matHeaderCellDef>Nume</th>
+      <td mat-cell *matCellDef="let p">{{ p.nume }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let p">{{ p.email }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="ultimScor">
+      <th mat-header-cell *matHeaderCellDef>Ultimul scor</th>
+      <td mat-cell *matCellDef="let p">
+        <span *ngIf="p.ultim !== null; else none">{{ p.ultim }}% ({{ p.nivel }})</span>
+        <ng-template #none>—</ng-template>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actiuni">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let p">
+        <button mat-stroked-button (click)="deschide(p.id)">Detalii</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="coloane"></tr>
+    <tr mat-row *matRowDef="let row; columns: coloane"></tr>
+  </table>
+
+  <ng-template #gol>
+    <div class="muted">Nu exista pacienti in acest moment.</div>
+  </ng-template>
+</mat-card>

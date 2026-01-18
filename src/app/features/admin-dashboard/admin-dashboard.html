@@ -1,1 +1,64 @@
-<p>admin-dashboard works!</p>
+<app-section-header
+  titlu="Panou admin"
+  subtitlu="Simulare antrenare model si activare versiune (mock)."
+></app-section-header>
+
+<mat-card class="glass pad" *ngIf="stare$ | async as s">
+  <div class="top">
+    <div>
+      <div class="muted">Model activ</div>
+      <div class="big">{{ s.modelActiv }}</div>
+    </div>
+
+    <div class="actions">
+      <button mat-flat-button color="primary" (click)="porneste()">Porneste antrenare</button>
+      <mat-form-field appearance="outline" class="sel">
+        <mat-label>Activeaza model</mat-label>
+        <mat-select [value]="s.modelActiv" (selectionChange)="activeaza($event.value)">
+          <mat-option *ngFor="let m of s.modele" [value]="m">{{ m }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="mt muted">Joburi antrenare</div>
+
+  <table mat-table [dataSource]="s.joburi" class="tbl" *ngIf="s.joburi.length; else none">
+    <ng-container matColumnDef="data">
+      <th mat-header-cell *matHeaderCellDef>Data start</th>
+      <td mat-cell *matCellDef="let j">{{ j.dataStartISO | date:'dd/MM/yyyy HH:mm' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let j">{{ j.status }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="progres">
+      <th mat-header-cell *matHeaderCellDef>Progres</th>
+      <td mat-cell *matCellDef="let j">
+        <div class="prog">
+          <mat-progress-bar [value]="j.progres"></mat-progress-bar>
+          <div class="muted small">{{ j.progres }}%</div>
+        </div>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="model">
+      <th mat-header-cell *matHeaderCellDef>Model generat</th>
+      <td mat-cell *matCellDef="let j">{{ j.versiuneModel ?? '—' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="acuratete">
+      <th mat-header-cell *matHeaderCellDef>Acuratete</th>
+      <td mat-cell *matCellDef="let j">{{ j.acuratete ?? '—' }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="coloane"></tr>
+    <tr mat-row *matRowDef="let row; columns: coloane"></tr>
+  </table>
+
+  <ng-template #none>
+    <div class="muted">Nu exista joburi inca. Apasa „Porneste antrenare”.</div>
+  </ng-template>
+</mat-card>

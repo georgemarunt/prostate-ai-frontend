@@ -1,1 +1,5 @@
-<p>kpi-card works!</p>
+<mat-card class="kpi">
+  <div class="t muted">{{ titlu }}</div>
+  <div class="v">{{ valoare }}</div>
+  <div class="s muted" *ngIf="sub">{{ sub }}</div>
+</mat-card>

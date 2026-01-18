@@ -1,0 +1,77 @@
+// ============================================================================
+// DOCTOR-DASHBOARD.SCSS - Doctor Dashboard Component Styles
+// ============================================================================
+// This file should be placed in: src/app/doctor-dashboard/doctor-dashboard.scss
+
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  gap: 20px;
+}
+
+// Section header
+app-section-header {
+  flex-shrink: 0;
+}
+
+// Card with table
+mat-card {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pad {
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 200, 0.2);
+    border-radius: 10px;
+  }
+}
+
+.tbl {
+  tr {
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(0, 255, 200, 0.05) !important;
+      transform: scale(1.01);
+
+      button {
+        border-color: var(--accent-primary);
+        color: var(--accent-primary);
+      }
+    }
+  }
+
+  button {
+    transition: var(--transition);
+  }
+}
+
+// Empty state
+.muted {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+
+  &::before {
+    content: '🔍';
+    display: block;
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.3;
+  }
+}
